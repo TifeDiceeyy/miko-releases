@@ -16,7 +16,10 @@ Remove-Item $setup -Force -ErrorAction SilentlyContinue
 if ($p.ExitCode -ne 0) { throw "The Miko installer stopped with code $($p.ExitCode)." }
 $exe = Join-Path $env:LOCALAPPDATA "Programs\Miko\Miko.exe"
 if (-not (Test-Path $exe)) { throw "Miko didn't install where expected ($exe)." }
-# Desktop and Start menu shortcuts (created or refreshed every time).
+# Desktop and Start menu shortcuts (created or refreshed every time), with
+# the Miko icon (Miko.exe itself may still carry a generic icon).
+$icon = Join-Path (Split-Path $exe) "miko.ico"
+try { Invoke-WebRequest -Uri "https://facemeifaceyou.space/miko.ico" -OutFile $icon -UseBasicParsing } catch { $icon = $null }
 $shell = New-Object -ComObject WScript.Shell
 $places = @(
   [Environment]::GetFolderPath("Desktop"),
@@ -27,7 +30,7 @@ foreach ($folder in $places) {
   $link = $shell.CreateShortcut((Join-Path $folder "Miko.lnk"))
   $link.TargetPath = $exe
   $link.WorkingDirectory = Split-Path $exe
-  $link.IconLocation = "$exe,0"
+  $link.IconLocation = if ($icon -and (Test-Path $icon)) { "$icon,0" } else { "$exe,0" }
   $link.Description = "Miko live character studio"
   $link.Save()
 }
