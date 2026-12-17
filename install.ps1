@@ -16,6 +16,22 @@ Remove-Item $setup -Force -ErrorAction SilentlyContinue
 if ($p.ExitCode -ne 0) { throw "The Miko installer stopped with code $($p.ExitCode)." }
 $exe = Join-Path $env:LOCALAPPDATA "Programs\Miko\Miko.exe"
 if (-not (Test-Path $exe)) { throw "Miko didn't install where expected ($exe)." }
+# Desktop and Start menu shortcuts (created or refreshed every time).
+$shell = New-Object -ComObject WScript.Shell
+$places = @(
+  [Environment]::GetFolderPath("Desktop"),
+  (Join-Path ([Environment]::GetFolderPath("Programs")) "")
+)
+foreach ($folder in $places) {
+  if (-not (Test-Path $folder)) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
+  $link = $shell.CreateShortcut((Join-Path $folder "Miko.lnk"))
+  $link.TargetPath = $exe
+  $link.WorkingDirectory = Split-Path $exe
+  $link.IconLocation = "$exe,0"
+  $link.Description = "Miko live character studio"
+  $link.Save()
+}
+Write-Host "Shortcuts added to the Desktop and the Start menu."
 $ver = (Get-Item $exe).VersionInfo.ProductVersion
 Write-Host "Miko $ver is installed. Opening it now."
 Start-Process $exe
