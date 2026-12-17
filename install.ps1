@@ -11,7 +11,22 @@ Write-Host "Downloading Miko (about 96 MB)..."
 Invoke-WebRequest -Uri $url -OutFile $setup -UseBasicParsing
 Get-Process Miko -ErrorAction SilentlyContinue | Stop-Process -Force
 Write-Host "Installing..."
-$p = Start-Process -FilePath $setup -ArgumentList "/S" -Wait -PassThru
+try {
+  $p = Start-Process -FilePath $setup -ArgumentList "/S" -Wait -PassThru
+} catch {
+  if ($_.Exception.Message -match "Application Control|blocked") {
+    Write-Host ""
+    Write-Host "Windows blocked the Miko installer (Smart App Control or a work/school app policy)." -ForegroundColor Yellow
+    Write-Host "Miko's Windows installer isn't code-signed yet, so these protections don't recognise it."
+    Write-Host "- Smart App Control: the PC's owner can turn it off in Windows Security > App & browser control"
+    Write-Host "  > Smart App Control settings (note: Windows can't turn it back on without a reset), then run this again."
+    Write-Host "- Work or school PC: ask your IT administrator to allow Miko."
+    Write-Host "Help: support@facemeifaceyou.space"
+    Remove-Item $setup -Force -ErrorAction SilentlyContinue
+    return
+  }
+  throw
+}
 Remove-Item $setup -Force -ErrorAction SilentlyContinue
 if ($p.ExitCode -ne 0) { throw "The Miko installer stopped with code $($p.ExitCode)." }
 $exe = Join-Path $env:LOCALAPPDATA "Programs\Miko\Miko.exe"
