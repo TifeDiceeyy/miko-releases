@@ -7,7 +7,7 @@ $ProgressPreference = "SilentlyContinue"
 if (-not [Environment]::Is64BitOperatingSystem) { throw "Miko needs 64-bit Windows 10 or 11." }
 $url = "https://github.com/TifeDiceeyy/miko-releases/releases/latest/download/Miko-Setup-windows-x64.exe"
 $setup = Join-Path $env:TEMP "Miko-Setup.exe"
-Write-Host "Downloading Miko (about 125 MB)..."
+Write-Host "Downloading Miko (about 96 MB)..."
 Invoke-WebRequest -Uri $url -OutFile $setup -UseBasicParsing
 Get-Process Miko -ErrorAction SilentlyContinue | Stop-Process -Force
 Write-Host "Installing..."
