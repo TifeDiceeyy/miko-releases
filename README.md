@@ -11,8 +11,10 @@ website. Source code is not published.
 
 - **Windows 10/11:** in PowerShell
   `irm https://raw.githubusercontent.com/TifeDiceeyy/miko-releases/main/install.ps1 | iex`
-- **macOS 12+:** in Terminal
+- **macOS 13+:** in Terminal
   `curl -fsSL https://raw.githubusercontent.com/TifeDiceeyy/miko-releases/main/install.sh | bash`
+- **Older Intel Mac that stays on macOS 12:** in Terminal
+  `curl -fsSL https://raw.githubusercontent.com/TifeDiceeyy/miko-releases/main/install-macos12.sh | bash`
 - Or download the installer from the latest release, or from
   https://facemeifaceyou.space/download when signed in.
 
