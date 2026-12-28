@@ -15,7 +15,7 @@ fi
 url="https://github.com/TifeDiceeyy/miko-releases/releases/latest/download/Miko-mac-universal.dmg"
 tmp=$(mktemp -d); mnt="$tmp/mnt"
 trap 'hdiutil detach "$mnt" -quiet >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
-echo "Downloading Miko (about 226 MB)..."
+echo "Downloading Miko (about 227 MB)..."
 curl -fL --progress-bar "$url" -o "$tmp/Miko.dmg"
 hdiutil attach "$tmp/Miko.dmg" -nobrowse -quiet -mountpoint "$mnt"
 osascript -e 'quit app "Miko"' >/dev/null 2>&1 || true

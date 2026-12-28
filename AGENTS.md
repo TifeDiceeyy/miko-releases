@@ -11,7 +11,7 @@ Check the operating system first.
 
 - **Windows 10/11 (64-bit)**, in PowerShell:
   `irm https://raw.githubusercontent.com/TifeDiceeyy/miko-releases/main/install.ps1 | iex`
-- **macOS 12 or later** (Apple silicon or Intel), in Terminal:
+- **macOS 13 or later** (Apple silicon or Intel), in Terminal:
   `curl -fsSL https://raw.githubusercontent.com/TifeDiceeyy/miko-releases/main/install.sh | bash`
 
 The script downloads the latest release from this repo, installs it for the
@@ -43,6 +43,11 @@ showing a code; the client checks it matches the one in Miko and clicks
 In Miko: choose a camera, pick a portrait the client owns or has permission
 to use, tick the permission box (the client does this), choose a session
 length, press **Start Live**. Live video uses 1 credit per second.
+
+For WhatsApp and other calls on **Windows 11**: turn on **Miko Camera** in
+Miko's Settings (the client clicks Yes when Windows asks), then choose "Miko
+Camera" in the call app. No OBS needed. On Windows 10 and Mac, WhatsApp calls
+go through OBS: the client's setup guide is at https://facemeifaceyou.space/setup.
 
 For OBS: Miko's Settings show an OBS page file and a URL; add it in OBS as a
 Browser source, 1280 × 720.
