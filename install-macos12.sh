@@ -8,7 +8,7 @@ main() {
   major=$(sw_vers -productVersion | cut -d. -f1)
   [ "$major" -ge 12 ] || { echo "Miko needs macOS 12 or later. This Mac has $(sw_vers -productVersion)."; exit 1; }
   [ "$(uname -m)" = "x86_64" ] || { echo "This version is for Intel Macs. Update macOS, then use install.sh."; exit 1; }
-  url="https://github.com/TifeDiceeyy/miko-releases/releases/download/v1.5.1/Miko-mac-intel-macos12.dmg"
+  url="https://github.com/TifeDiceeyy/miko-releases/releases/download/v1.5.2/Miko-mac-intel-macos12.dmg"
   sum="f8ada36c6539f68a6fe10d4cc3221890cfccf7278ed42889727dd9d2ef93169c"
   tmp=$(mktemp -d); mnt="$tmp/mnt"
   trap 'hdiutil detach "$mnt" -quiet >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
